@@ -1,0 +1,15 @@
+{
+  "name": "Gestion de Stock CRSA",
+  "short_name": "Stock CRSA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#003366",
+  "theme_color": "#003366",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

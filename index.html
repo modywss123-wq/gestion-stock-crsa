@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gestion de Stock CRSA</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <img src="logo_utc.png" class="logo">
+  <h1>Gestion de Stock CRSA</h1>
+  <img src="logo_mireille.png" class="logo">
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="box">
+  <h2>Connexion</h2>
+  <input id="user" placeholder="Utilisateur">
+  <input id="pass" type="password" placeholder="Mot de passe">
+  <button onclick="connexion()">Connexion</button>
+  <p id="msg"></p>
+</div>
+
+<!-- APPLICATION -->
+<div id="app" style="display:none;">
+
+<!-- MENU -->
+<div id="menu" class="box">
+  <h2>📋 Menu principal</h2>
+
+  <button onclick="showPage('dashboard')">📊 Tableau de bord</button>
+  <button onclick="showPage('nouveauProduit')">➕ Nouveau produit</button>
+  <button onclick="showPage('entreeSortie')">🔁 Entrée / Sortie</button>
+  <button onclick="showPage('ficheStock')">📄 Fiche de stock</button>
+
+  <button onclick="document.getElementById('fileExcel').click()">📥 Importer Excel</button>
+  <input type="file" id="fileExcel" accept=".xlsx" style="display:none" onchange="importExcelCRSA(this)">
+</div>
+
+<!-- TABLEAU DE BORD -->
+<div id="dashboard" class="page box">
+  <button onclick="retourMenu()" class="btnRetour">⬅ Retour au menu</button>
+  <h2>📊 Tableau de bord du stock</h2>
+
+  <div class="kanban">
+    <div class="col rouge">
+      <h3>🔴 Stock critique</h3>
+      <div id="kanbanRouge"></div>
+    </div>
+
+    <div class="col orange">
+      <h3>🟠 À commander</h3>
+      <div id="kanbanOrange"></div>
+    </div>
+
+    <div class="col vert">
+      <h3>🟢 Stock OK</h3>
+      <div id="kanbanVert"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOUVEAU PRODUIT -->
+<div id="nouveauProduit" class="page box">
+  <button onclick="retourMenu()" class="btnRetour">⬅ Retour au menu</button>
+  <h2>➕ Ajouter un produit</h2>
+
+  <input id="nom" placeholder="Produit">
+  <input id="qte" type="number" placeholder="Quantité">
+  <input id="emp" placeholder="Emplacement">
+  <input id="min" type="number" placeholder="Min">
+  <input id="alerte" type="number" placeholder="Alerte">
+
+  <button onclick="ajouter()">Ajouter</button>
+</div>
+
+<!-- ENTREE SORTIE -->
+<div id="entreeSortie" class="page box">
+  <button onclick="retourMenu()" class="btnRetour">⬅ Retour au menu</button>
+  <h2>🔁 Mouvement de stock</h2>
+
+  <input id="prodMove" placeholder="Produit">
+  <input id="qteMove" type="number" placeholder="Quantité">
+
+  <select id="typeMove">
+    <option>Entrée</option>
+    <option>Sortie</option>
+  </select>
+
+  <button onclick="mouvement()">Valider</button>
+</div>
+
+<!-- FICHE STOCK -->
+<div id="ficheStock" class="page ficheFull">
+  <button onclick="retourMenu()" class="btnRetour">⬅ Retour au menu</button>
+  <h2>📄 Fiche de stock</h2>
+
+  <input id="recherche" placeholder="🔍 Rechercher..." onkeyup="afficher()">
+
+  <table class="stockTable">
+    <colgroup>
+      <col style="width:40%">
+      <col style="width:10%">
+      <col style="width:30%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:10%">
+    </colgroup>
+
+    <thead>
+      <tr>
+        <th>📦 Produit</th>
+        <th>📊 Quantité</th>
+        <th>📍 Emplacement</th>
+        <th>⚠️ Min</th>
+        <th>🔔 Alerte</th>
+        <th>⚙️ Action</th>
+      </tr>
+    </thead>
+    <tbody id="tableau"></tbody>
+  </table>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

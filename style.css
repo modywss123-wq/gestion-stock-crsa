@@ -1,0 +1,195 @@
+body {
+  font-family: Arial;
+  background: #0b1c2d;
+  color: white;
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #003366;
+  padding: 10px 20px;
+}
+
+.logo {
+  height: 60px;
+  background: white;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.box {
+  background: #102b4e;
+  width: 450px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px black;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #1e90ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00bfff;
+}
+
+.page {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  color: black;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 5px;
+  text-align: center;
+}
+.kanban {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.col {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 150px;
+  color: black;
+}
+
+.rouge {
+  background: #ff4d4d;
+}
+
+.orange {
+  background: #ffa500;
+}
+
+.vert {
+  background: #66ff66;
+}
+
+.col div {
+  background: white;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.kanban {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.col {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 150px;
+  color: black;
+}
+
+.rouge { background: #ff4d4d; }
+.orange { background: #ffa500; }
+.vert { background: #66ff66; }
+
+.col div {
+  background: white;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.stockTable {
+  width: 100%;
+  font-size: 14px;
+}
+
+
+.stockTable th {
+  background: #003366;
+  color: white;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.stockTable td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.stockTable tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.stockTable tr:hover {
+  background: #cce6ff;
+  transition: 0.2s;
+}
+
+.stockTable input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+}
+.ficheFull {
+  width: 95%;
+  max-width: none;
+  margin: 20px auto;
+  background: #102b4e;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px black;
+}
+.btnRetour {
+  background: #ffcc00;
+  color: black;
+  font-weight: bold;
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.btnRetour:hover {
+  background: #ffaa00;
+}
+.btnRetour {
+  background: #ffcc00;
+  color: black;
+  font-weight: bold;
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.btnRetour:hover {
+  background: #ffaa00;
+}
+
